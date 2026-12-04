@@ -1,4 +1,5 @@
 /* Command Center team: standalone page. Data comes from data/status.json */
+const gg = () => window.G;
 const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   /* ===== Team constellation v3: the real infinity-pencil is the architecture; bots sit on its loops ===== */
@@ -164,6 +165,44 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
       cap.hidden = false;
       for (const n of svg.querySelectorAll('.nd')) n.classList.toggle('sel', n.dataset.n === name);
     };
+    if (!document.getElementById('tc-css')) {
+      const st = document.createElement('style'); st.id = 'tc-css';
+      st.textContent = `.tc-strip{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 10px;padding:10px 14px;border-radius:14px;background:#0B101C;color:#C9D2E3;font-size:13px}
+.tc-t{font-weight:500}.tc-btn{appearance:none;border:1px solid rgba(255,255,255,.28);background:transparent;color:#fff;font-weight:600;font-size:13px;font-family:inherit;padding:8px 14px;border-radius:999px;cursor:pointer;min-height:36px}
+.tc-btn:hover{background:rgba(255,255,255,.1)}.tc-btn:focus-visible{outline:2px solid #FFD60A;outline-offset:2px}
+.net3.fc .nd:not(.infc){opacity:.22}.net3.fc .arc:not(.infc){opacity:.15}.net3 .ct.on{text-decoration:underline}.net3 .nd.quiet{opacity:.5}.net3 .nd.quiet .lb{fill:#B7BFCD}
+.tp-act{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.tp-act button{appearance:none;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.06);color:#fff;font-weight:600;font-size:13px;font-family:inherit;padding:9px 14px;border-radius:999px;cursor:pointer;min-height:36px}
+.tp-act .y{background:#FFD60A;color:#14161a;border-color:#FFD60A}.tp-in{flex:1 1 180px;min-width:0;padding:9px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.25);color:#fff;font-size:13px;font-family:inherit}`;
+      document.head.append(st);
+    }
+    /* one-click actions inside the bot panel: approve, decline, task */
+    const extras = (name) => {
+      const bd = cap.querySelector('.tp-b'), G = gg();
+      if (!bd || name === nick || !G || !G.today) return;
+      const inf = ctx.info ? ctx.info(name) : null;
+      const send = async (line, btn, label, after) => {
+        let ok = false;
+        try { await navigator.clipboard.writeText(line); ok = true; } catch (err) { try { const ta = document.createElement('textarea'); ta.value = line; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.append(ta); ta.select(); ok = document.execCommand('copy'); ta.remove(); } catch (e2) { ok = false; } }
+        btn.textContent = ok ? 'Copied · paste at the bottom of the doc' : 'Copy blocked: ' + line;
+        if (G.DOC) window.open(G.DOC, '_blank', 'noopener');
+        setTimeout(() => { btn.textContent = label; if (after && ok) after(); }, ok ? 2200 : 6000);
+      };
+      const row = document.createElement('div'); row.className = 'tp-act';
+      if (inf && inf.need) {
+        const u = inf.need;
+        [['Approve', 'Approved', 'y'], ['Decline', 'Declined', '']].forEach(([lab, verdict, cl]) => {
+          const b = document.createElement('button'); b.type = 'button'; b.textContent = lab; if (cl) b.className = cl;
+          b.addEventListener('click', () => send(`${G.today()} | ANSWERED | ${u.bot || name} | ${verdict}: ${verdict === 'Approved' ? (u.rec || u.question) : u.question} | Nick`, b, lab, () => { window.__needsDone = window.__needsDone || {}; window.__needsDone[(u.bot || name) + '|' + u.question] = 1; last = ''; load(); }));
+          row.append(b);
+        });
+      }
+      const inp = document.createElement('input'); inp.type = 'text'; inp.className = 'tp-in'; inp.placeholder = 'Give ' + name + ' a task'; inp.maxLength = 160; inp.setAttribute('aria-label', 'Task for ' + name);
+      const tb = document.createElement('button'); tb.type = 'button'; tb.textContent = 'Copy task';
+      const go = () => { const text = inp.value.replace(/\|/g, '/').replace(/\s+/g, ' ').trim(); if (!text) { inp.focus(); return; } send(`${G.today()} | TASK | ${name} | ${text} | Nick`, tb, 'Copy task', () => { inp.value = ''; }); };
+      tb.addEventListener('click', go); inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); go(); } });
+      row.append(inp, tb);
+      const cp = bd.querySelector('.tp-copy'); if (cp) cp.before(row); else bd.append(row);
+    };
     const nodes = S('g', {});
     let order = 0;
     const mk = (name, r, kind) => {
@@ -196,7 +235,9 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
       const on = () => { svg.classList.add('hv'); g.classList.add('hot'); const c = clusterOf(name); for (const a of svg.querySelectorAll('.arc')) a.classList.toggle('hot', a.dataset.k === c); for (const n of svg.querySelectorAll('.nd')) if (clusterOf(n.dataset.n) === c || n.dataset.n === nick) n.classList.add('hot'); };
       const off = () => { svg.classList.remove('hv'); for (const n of svg.querySelectorAll('.hot')) n.classList.remove('hot'); };
       g.addEventListener('pointerenter', on); g.addEventListener('pointerleave', off); g.addEventListener('focus', on); g.addEventListener('blur', off);
-      g.addEventListener('click', () => show(name));
+      if (inf && inf.days !== null && inf.days !== undefined && inf.days >= 30) g.classList.add('quiet');
+      g.addEventListener('click', () => { show(name); extras(name); });
+      g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') setTimeout(() => extras(name), 0); });
       g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(name); } });
       nodes.append(g);
     };
@@ -205,10 +246,54 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
     CL.forEach((c) => c.bots.forEach((b) => mk(b, (LEAD.has(b) ? 36 : 28) * K, 'bot')));
     /* cluster names, set outside each loop */
     const TT = { ops: [-330, -292], voice: [330, -292], qualoo: [-330, 300], lfg: [330, 300] };
-    CL.forEach((c) => nodes.append(S('text', { x: C[0] + TT[c.k][0], y: C[1] + TT[c.k][1], 'text-anchor': 'middle', class: 'ct', fill: COL[c.k], 'font-size': F11 }, c.name.toUpperCase())));
+    const botOrder = [cos].concat(CL.reduce((a, c) => a.concat(c.bots), []));
+    /* cluster focus: click a cluster name to isolate it */
+    const focusCluster = (k) => {
+      window.__teamFocus = window.__teamFocus === k ? '' : k;
+      const f = window.__teamFocus;
+      svg.classList.toggle('fc', !!f);
+      for (const n of svg.querySelectorAll('.nd')) n.classList.toggle('infc', !!f && (clusterOf(n.dataset.n) === f || n.dataset.n === nick));
+      for (const a of svg.querySelectorAll('.arc')) a.classList.toggle('infc', !!f && a.dataset.k === f);
+      for (const t of svg.querySelectorAll('.ct')) t.classList.toggle('on', !!f && t.dataset.k === f);
+      if (!f) { cap.hidden = true; return; }
+      const c = CL.find((x) => x.k === f);
+      cap.replaceChildren();
+      const E3 = (t, cl, x) => { const e = document.createElement(t); if (cl) e.className = cl; if (x !== undefined) e.textContent = x; return e; };
+      const bd = E3('div', 'tp-b'), hd = E3('div', 'tp-h'); hd.append(E3('b', '', c.name), E3('span', 'tp-r', c.bots.length + ' bots'));
+      bd.append(hd);
+      c.bots.forEach((b) => { const i = ctx.info ? ctx.info(b) : null; bd.append(E3('div', 'tp-su', b + ' · ' + (i && i.text ? (i.num != null ? i.num + ' · ' : '') + i.text + ' · ' + i.when : 'no line yet'))); });
+      const x = E3('button', 'tp-x', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Close'); x.addEventListener('click', () => focusCluster(f));
+      cap.append(bd, x); cap.hidden = false;
+    };
+    CL.forEach((c) => { const t = S('text', { x: C[0] + TT[c.k][0], y: C[1] + TT[c.k][1], 'text-anchor': 'middle', class: 'ct', fill: COL[c.k], 'font-size': F11, 'data-k': c.k, tabindex: '0', role: 'button', 'aria-label': c.name + ', focus this cluster' }, c.name.toUpperCase()); t.style.cursor = 'pointer'; t.addEventListener('click', () => focusCluster(c.k)); t.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); focusCluster(c.k); } }); nodes.append(t); });
     svg.append(nodes);
+
+    /* since you last looked: changed lines since the last visit on this device */
+    if (window.__teamChanged === undefined) {
+      window.__teamChanged = [];
+      let seen = {}; try { seen = JSON.parse(localStorage.getItem('cc_team_seen') || '{}'); } catch (e) { seen = {}; }
+      const cur = {}, had = Object.keys(seen).length > 0;
+      botOrder.forEach((n) => { const i = ctx.info ? ctx.info(n) : null; if (i && i.sig) { cur[n] = i.sig; if (had && seen[n] !== i.sig) window.__teamChanged.push(n); } });
+      if (Object.keys(cur).length) { try { localStorage.setItem('cc_team_seen', JSON.stringify(cur)); } catch (e) { /* storage unavailable */ } }
+    }
+    const changed = window.__teamChanged || [];
+    if (!calm) changed.forEach((n) => { const nd = svg.querySelector('.nd[data-n="' + n.replace(/"/g, '') + '"]'); if (!nd) return; const col = COL[clusterOf(n)] || '#FFD60A', r0 = LEAD.has(n) ? 36 * K : 28 * K; const ring = S('circle', { r: r0 + 4, fill: 'none', stroke: col, 'stroke-width': 2 }); ring.append(S('animate', { attributeName: 'r', values: `${r0 + 4};${r0 + 34}`, dur: '2.2s', repeatCount: '5' }), S('animate', { attributeName: 'opacity', values: '.9;0', dur: '2.2s', repeatCount: '5' })); nd.prepend(ring); });
+    const quiet = botOrder.filter((n) => { const i = ctx.info ? ctx.info(n) : null; return i && i.days !== null && i.days !== undefined && i.days >= 30; });
+    const strip = box.parentNode.querySelector('.tc-strip') || (() => { const d = document.createElement('div'); d.className = 'tc-strip'; box.before(d); return d; })();
+    strip.replaceChildren();
+    const parts = [];
+    parts.push(changed.length ? changed.length + (changed.length === 1 ? ' bot' : ' bots') + ' updated since your last visit' : 'Nothing new since your last visit');
+    if (ctx.waiting) parts.push(ctx.waiting + (ctx.waiting === 1 ? ' decision' : ' decisions') + ' waiting on you');
+    if (quiet.length) parts.push(quiet.length + ' quiet for 30+ days');
+    const sp = document.createElement('span'); sp.className = 'tc-t'; sp.textContent = parts.join(' · ');
+    const sb = document.createElement('button'); sb.type = 'button'; sb.className = 'tc-btn';
+    let si = -1; const lab = () => { sb.textContent = si < 0 ? 'Run standup' : si >= botOrder.length - 1 ? 'Finish standup' : 'Next · ' + (si + 2) + '/' + botOrder.length; };
+    lab();
+    sb.addEventListener('click', () => { si += 1; if (si >= botOrder.length) { si = -1; lab(); cap.hidden = true; window.__teamSel.name = ''; for (const n of svg.querySelectorAll('.nd')) n.classList.remove('sel'); return; } const nm = botOrder[si]; show(nm); extras(nm); lab(); });
+    strip.append(sp, sb);
     box.append(svg);
-    if (window.__teamSel.name) show(window.__teamSel.name); else cap.hidden = true;
+    if (window.__teamFocus) { const k = window.__teamFocus; window.__teamFocus = ''; focusCluster(k); }
+    else if (window.__teamSel.name) { show(window.__teamSel.name); extras(window.__teamSel.name); } else cap.hidden = true;
   };
 
 const AV = { 'Chief of Staff':'chief-of-staff','Systems Lead':'systems-lead','Chief Health & Life Officer':'chief-health-life-officer','Social Media Manager':'social-media-manager','Newsletter Writer':'newsletter-writer','Product Marketer':'product-marketer','Qualoo Director Desk':'qualoo-director-desk','Qualoo Partner Research':'qualoo-partner-research','Qualoo Design Lead':'qualoo-design-lead','LFG Engineering Lead':'lfg-engineering-lead','Critiquito':'critiquito-lfg-design-lead','LFG Prototype Designer':'lfg-prototype-designer' };
@@ -238,19 +323,30 @@ function drawStack(el, data) {
 const box = document.getElementById('team');
 const stamp = document.getElementById('stamp');
 let last = '';
+const seoulDay = (d) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(d || new Date());
+const dayDiff = (iso) => Math.round((Date.parse(seoulDay() + 'T00:00:00Z') - Date.parse(iso + 'T00:00:00Z')) / 864e5);
+const agoTxt = (n) => (n <= 0 ? 'today' : n === 1 ? 'yesterday' : n + 'd ago');
 async function load() {
   let data = { bots: {}, waiting: 0, week: 0 };
   try { const r = await fetch('data/status.json?t=' + Date.now(), { cache: 'no-store' }); if (r.ok) data = await r.json(); } catch (e) {}
+  window.G = { today: () => seoulDay(), DOC: data.doc || '' };
   const key = JSON.stringify(data);
   stamp.textContent = 'Refreshed ' + new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Seoul' }) + ' Seoul time';
   const mode = innerWidth < 760 ? 's' : 'w';
   if (key + mode === last) return;
   last = key + mode;
-  if (innerWidth < 760) { drawStack(box, data); return; }
-  drawTeamPencil(box, { nick: 'Nick', nickImg: 'assets/nick.png', img, waiting: data.waiting || 0, week: data.week || 0, info: (n) => (data.bots && data.bots[n]) || null });
+  const answered = window.__needsDone || {};
+  const info = (n) => {
+    const b = data.bots && data.bots[n]; if (!b) return null;
+    const days = b.date ? dayDiff(b.date) : null;
+    let need = b.need || null; if (need && (dayDiff(need.date || seoulDay()) > 14 || answered[(need.bot || n) + '|' + need.question])) need = null;
+    return { sig: b.sig || '', text: b.text || '', num: b.num != null ? b.num : null, days, when: days === null ? '' : agoTxt(days), need, su: b.su || null, task: b.task || null };
+  };
+  if (innerWidth < 760) { drawStack(box, Object.assign({}, data, { bots: Object.fromEntries(Object.keys(data.bots || {}).map((n) => [n, Object.assign({}, data.bots[n], { when: info(n).when })])) })); return; }
+  drawTeamPencil(box, { nick: 'Nick', nickImg: 'assets/nick.png', img, waiting: Object.keys(data.bots || {}).filter((n) => info(n) && info(n).need).length, week: data.week || 0, info });
 }
 load();
 setInterval(load, 60000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
 
-addEventListener('resize', () => { clearTimeout(window.__rz); window.__rz = setTimeout(() => { last = ''; load(); }, 200); });
+addEventListener('resize', () => { clearTimeout(window.__rz); window.__rz = setTimeout(() => { if (last.slice(-1) !== (innerWidth < 760 ? 's' : 'w')) { last = ''; load(); } }, 200); });

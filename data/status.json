@@ -1,5 +1,17 @@
 {
-  "waiting": 0,
-  "week": 0,
-  "bots": {}
+ "doc": "https://docs.google.com/document/d/1dR6p4H7WPV_C7b92d011jkpkriK9sOKLQHhY8lwRb58/edit",
+ "updated": "2026-12-04T13:04+09:00",
+ "week": 0,
+ "bots": {
+  "Systems Lead": {
+   "date": "2026-11-25",
+   "num": "5/5",
+   "text": "Watch Thursday's evening refresh: owner pings and the new layout render cleanly",
+   "sig": "2026-11-25|5/5|Watch Thursday's evening refresh: owner pings and the new layout render cleanly",
+   "su": {
+    "delta": 0,
+    "status": "Done"
+   }
+  }
+ }
 }
