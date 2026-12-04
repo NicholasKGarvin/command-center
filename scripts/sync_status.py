@@ -10,7 +10,7 @@ Line grammar (append-only doc):
   DATE | TASK | BOT | text | Nick
 A status line belongs to a bot when PROJECT equals the bot's name.
 """
-import argparse, json, re, sys, datetime, zoneinfo
+import os, argparse, json, re, sys, datetime, zoneinfo
 
 BOTS = ['Chief of Staff', 'Systems Lead', 'Chief Health & Life Officer', 'Social Media Manager', 'Newsletter Writer', 'Product Marketer',
         'Qualoo Director Desk', 'Qualoo Partner Research', 'Qualoo Design Lead', 'LFG Engineering Lead', 'Critiquito', 'LFG Prototype Designer']
@@ -80,5 +80,18 @@ for b in BOTS:
     if e: out[b] = e
 
 res = dict(doc=a.doc, updated=datetime.datetime.now(zoneinfo.ZoneInfo('Asia/Seoul')).isoformat(timespec='minutes'), week=week, bots=out)
-json.dump(res, open(a.out, 'w'), indent=1, ensure_ascii=False)
+pw = os.environ.get('CC_PASSWORD')
+if pw:
+    import base64
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+    from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
+    from cryptography.hazmat.primitives import hashes
+    salt, iv = os.urandom(16), os.urandom(12)
+    key = PBKDF2HMAC(algorithm=hashes.SHA256(), length=32, salt=salt, iterations=200000).derive(pw.encode())
+    ct = AESGCM(key).encrypt(iv, json.dumps(res, ensure_ascii=False).encode(), None)
+    enc = dict(iter=200000, salt=base64.b64encode(salt).decode(), iv=base64.b64encode(iv).decode(), ct=base64.b64encode(ct).decode())
+    json.dump(enc, open(os.path.join(os.path.dirname(a.out) or '.', 'status.enc.json'), 'w'))
+    json.dump(dict(locked=True), open(a.out, 'w'))
+else:
+    json.dump(res, open(a.out, 'w'), indent=1, ensure_ascii=False)
 print(f"{len(out)} bots, week={week}, waiting={sum(1 for v in out.values() if 'need' in v)}", file=sys.stderr)

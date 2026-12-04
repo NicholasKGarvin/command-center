@@ -19,8 +19,10 @@ python3 -m http.server 8000     # then open http://localhost:8000
 ## Refresh the data from the Status doc
 
 1. Export the Status doc as plain text (File, Download, Plain text) to `status.txt`.
-2. `python3 scripts/sync_status.py status.txt --doc "<doc URL>"`
-3. Commit and push `data/status.json`.
+2. `CC_PASSWORD='<password>' python3 scripts/sync_status.py status.txt --doc "<doc URL>"` (needs `pip install cryptography`)
+3. Commit and push `data/status.enc.json` and `data/status.json`.
+
+The page is password gated: the data is AES-GCM encrypted in `data/status.enc.json` and decrypted in the browser. Without `CC_PASSWORD` the script writes plain `data/status.json` and the gate is off.
 
 A bot shows up when a line's PROJECT column equals its exact name:
 

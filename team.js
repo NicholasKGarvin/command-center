@@ -326,9 +326,54 @@ let last = '';
 const seoulDay = (d) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(d || new Date());
 const dayDiff = (iso) => Math.round((Date.parse(seoulDay() + 'T00:00:00Z') - Date.parse(iso + 'T00:00:00Z')) / 864e5);
 const agoTxt = (n) => (n <= 0 ? 'today' : n === 1 ? 'yesterday' : n + 'd ago');
+
+/* password gate: data/status.enc.json is AES-GCM encrypted (PBKDF2-SHA256); nothing readable is served without the password */
+const b64 = (t) => Uint8Array.from(atob(t), (c) => c.charCodeAt(0));
+async function unlock(enc, pw) {
+  try {
+    const km = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+    const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(enc.salt), iterations: enc.iter || 200000, hash: 'SHA-256' }, km, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    const buf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(enc.iv) }, key, b64(enc.ct));
+    return JSON.parse(new TextDecoder().decode(buf));
+  } catch (e) { return null; }
+}
+function hideGate() { const g = document.getElementById('gate'); if (g) g.remove(); }
+function showGate(enc, bad) {
+  last = '';
+  let g = document.getElementById('gate');
+  if (g) { const m = g.querySelector('.gm'); if (m && bad) m.textContent = 'That password did not work.'; return; }
+  g = document.createElement('div'); g.id = 'gate';
+  g.style.cssText = 'position:fixed;inset:0;z-index:99;background:#0b0d12;display:flex;align-items:center;justify-content:center;padding:24px';
+  g.innerHTML = '<form style="width:100%;max-width:320px;font:14px system-ui,sans-serif;color:#e8eaf0"><h1 style="font-size:18px;font-weight:600;margin:0 0 6px">Command Center</h1>' +
+    '<p style="margin:0 0 16px;color:#aab0bd">Enter the password to continue.</p>' +
+    '<label for="gp" style="display:block;margin-bottom:6px">Password</label>' +
+    '<input id="gp" type="password" autocomplete="current-password" style="width:100%;box-sizing:border-box;padding:10px 12px;border-radius:8px;border:1px solid #6b7385;background:#141821;color:#fff;font-size:16px">' +
+    '<button type="submit" style="margin-top:12px;width:100%;padding:10px 12px;border:0;border-radius:8px;background:#E8C468;color:#14110a;font-size:15px;font-weight:600;cursor:pointer">Open</button>' +
+    '<p class="gm" role="alert" style="min-height:20px;margin:10px 0 0;color:#ff9c9c">' + (bad ? 'That password did not work.' : '') + '</p></form>';
+  document.body.appendChild(g);
+  const f = g.querySelector('form'), inp = g.querySelector('#gp');
+  inp.focus();
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const pw = inp.value; if (!pw) return;
+    const ok = await unlock(enc, pw);
+    if (!ok) { g.querySelector('.gm').textContent = 'That password did not work.'; inp.select(); return; }
+    try { sessionStorage.setItem('cc_pw', pw); } catch (er) {}
+    load();
+  });
+}
 async function load() {
   let data = { bots: {}, waiting: 0, week: 0 };
-  try { const r = await fetch('data/status.json?t=' + Date.now(), { cache: 'no-store' }); if (r.ok) data = await r.json(); } catch (e) {}
+  try {
+    const re = await fetch('data/status.enc.json?t=' + Date.now(), { cache: 'no-store' });
+    if (re.ok) {
+      const enc = await re.json();
+      let pw = ''; try { pw = sessionStorage.getItem('cc_pw') || ''; } catch (e) {}
+      const got = pw ? await unlock(enc, pw) : null;
+      if (!got) { try { sessionStorage.removeItem('cc_pw'); } catch (e) {} showGate(enc, !!pw); return; }
+      hideGate(); data = got;
+    } else { const r = await fetch('data/status.json?t=' + Date.now(), { cache: 'no-store' }); if (r.ok) data = await r.json(); }
+  } catch (e) {}
   window.G = { today: () => seoulDay(), DOC: data.doc || '' };
   const key = JSON.stringify(data);
   stamp.textContent = 'Refreshed ' + new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Seoul' }) + ' Seoul time';
