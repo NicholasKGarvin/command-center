@@ -365,14 +365,20 @@ function showGate(enc, bad) {
 async function load() {
   let data = { bots: {}, waiting: 0, week: 0 };
   try {
-    const re = await fetch('data/status.enc.json?t=' + Date.now(), { cache: 'no-store' });
-    if (re.ok) {
-      const enc = await re.json();
-      let pw = ''; try { pw = sessionStorage.getItem('cc_pw') || ''; } catch (e) {}
-      const got = pw ? await unlock(enc, pw) : null;
-      if (!got) { try { sessionStorage.removeItem('cc_pw'); } catch (e) {} showGate(enc, !!pw); return; }
-      hideGate(); data = got;
-    } else { const r = await fetch('data/status.json?t=' + Date.now(), { cache: 'no-store' }); if (r.ok) data = await r.json(); }
+    const preview = new URLSearchParams(location.search).get('preview') === '1';
+    if (preview) {
+      const rp = await fetch('data/sample.json?t=' + Date.now(), { cache: 'no-store' });
+      if (rp.ok) data = await rp.json();
+    } else {
+      const re = await fetch('data/status.enc.json?t=' + Date.now(), { cache: 'no-store' });
+      if (re.ok) {
+        const enc = await re.json();
+        let pw = ''; try { pw = sessionStorage.getItem('cc_pw') || ''; } catch (e) {}
+        const got = pw ? await unlock(enc, pw) : null;
+        if (!got) { try { sessionStorage.removeItem('cc_pw'); } catch (e) {} showGate(enc, !!pw); return; }
+        hideGate(); data = got;
+      } else { const r = await fetch('data/status.json?t=' + Date.now(), { cache: 'no-store' }); if (r.ok) data = await r.json(); }
+    }
   } catch (e) {}
   window.G = { today: () => seoulDay(), DOC: data.doc || '' };
   const key = JSON.stringify(data);

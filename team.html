@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<meta name="robots" content="noindex,nofollow">
+<title>Command Center team</title>
+<link rel="stylesheet" href="cc.css">
+<style>
+  main{max-width:1280px;margin:0 auto;padding:8px 24px 48px}
+  #stamp{display:block;font-size:12px;color:#D5DAE2;margin:0 0 12px}
+  .sk{display:flex;flex-direction:column;gap:10px}
+  .sk h2{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;margin:14px 0 0}
+  .sk-r,.sk-top{display:flex;gap:12px;align-items:center;padding:10px 12px;background:rgba(14,16,22,0.55);border:1px solid rgba(255,255,255,0.12);border-left:3px solid var(--c,#E8C468);border-radius:12px}
+  .sk-top{border-left-color:#E8C468;padding:14px 12px}
+  .sk img{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none}
+  .sk b{display:block;font-size:13px;font-weight:600;color:#fff}
+  .sk span{display:block;font-size:11px;color:#D5DAE2;margin-top:2px}
+  .tp{margin:12px 0 0;display:flex;gap:14px;align-items:flex-start;padding:16px 18px;background:rgba(14,16,22,0.72);border:1px solid rgba(255,255,255,0.12);border-radius:16px;position:relative}
+  .tp[hidden]{display:none}
+  .tp-av{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none;border:1px solid rgba(255,255,255,0.2)}
+  .tp-b{flex:1;min-width:0;padding-right:28px}
+  .tp-h{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+  .tp-h b{font-size:15px;font-weight:600}.tp-r{font-size:12px;color:#D5DAE2}
+  .tp-lab{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#D5DAE2;margin-top:10px}
+  .tp-w{margin:4px 0 0;font-size:13px;line-height:1.45;color:#F5F6F8}
+  .tp-bar{height:4px;border-radius:2px;background:rgba(255,255,255,0.12);margin-top:8px;overflow:hidden}.tp-bar i{display:block;height:100%;background:#5EC8D8;border-radius:2px}
+  .tp-m,.tp-su{font-size:12px;color:#D5DAE2;margin-top:6px}
+  .tp-task,.tp-need{margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(0,0,0,0.25)}
+  .tp-copy{margin-top:12px;appearance:none;border:1px solid rgba(255,255,255,.28);background:transparent;color:#fff;font:600 13px Inter,system-ui,sans-serif;padding:8px 14px;border-radius:999px;cursor:pointer;min-height:36px}
+  .tp-copy:hover{background:rgba(255,255,255,.1)}
+  .tp-x{position:absolute;top:10px;right:12px;appearance:none;border:0;background:transparent;color:#D5DAE2;font-size:22px;line-height:1;cursor:pointer;width:32px;height:32px;border-radius:50%}
+  .tp-x:hover{background:rgba(255,255,255,.1);color:#fff}
+  .net3 .focus{stroke:#FFD60A;stroke-width:2;opacity:0}.net3 .nd:focus-visible .focus,.net3 .nd.sel .focus{opacity:1}
+  .net3 .ct:focus,.net3 .ct:focus-visible{outline:none}.net3 .ct:focus-visible{text-decoration:underline}
+  @media(max-width:759px){main{padding:8px 16px 40px}.top{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body class="page-team">
+<header class="top">
+  <a class="word" href="index.html">Command Center</a>
+  <nav class="nav" aria-label="Sections">
+    <a href="team.html" aria-current="page">Team</a>
+    <span class="nav-sep" aria-hidden="true">·</span>
+    <a href="archive.html">Archive</a>
+  </nav>
+</header>
+<main>
+  <span id="stamp"></span>
+  <div id="team"></div>
+</main>
+<script src="team.js"></script>
+</body>
+</html>

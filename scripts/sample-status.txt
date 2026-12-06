@@ -1,0 +1,102 @@
+PROJECTS
+True North: Living Playbook, True North Academy, TrueNorthEd.Tech LinkedIn, Design-system lock, Ted meeting, Playbook companion
+Qualoo education: Qualoo University, Qualoo podcast, IRL workshops
+Qualoo admin: Finance, Company follow-ups
+Qualoo: Qualoo Outreach, Qualoo Pipeline
+LFG: LFG Founders
+Web3 Weekly: Web3 Weekly
+Personal brand: Personal brand
+Parked: Weekly AGENCY articles
+Not tracked: TrueNorthED platform, AGENCY book editing & release
+Archive: Eco-Quest, DEGENBERG
+
+2026-11-20 | Living Playbook | Building | 1/5 | Old step that must lose | Nick | True North
+2026-12-05 | Living Playbook | Active | 3/5 | Record the chapter 4 walkthrough | Nick | True North | due 2026-12-12
+2026-12-05 | STEPS | Living Playbook | ✓ Chapter 3 is live; Record the chapter 4 walkthrough; Record chapter 5 | Nick
+
+2026-12-04 | True North Academy | Building | 2/4 | Outline the next lesson | Nick | True North
+2026-12-04 | STEPS | True North Academy | ✓ Lesson two shipped; Outline the next lesson; Review the lesson | Nick
+
+2026-12-03 | TrueNorthEd.Tech LinkedIn | Active | 2/3 | Publish the December note | Nick | True North
+2026-12-02 | Design-system lock | Building | 1/2 | Lock the type scale | Nick | True North
+
+2026-11-10 | Ted meeting | Active | 1/1 | Send the notes | Nick | True North
+
+2026-12-06 | Qualoo University | Active | 2/6 | Review the university outline | Nick | Qualoo
+2026-12-06 | STEPS | Qualoo University | ✓ Module one drafted; Review the university outline; Draft module two | Nick
+
+2026-12-05 | Qualoo podcast | Building | 1/4 | Cut the next episode | Nick | Qualoo
+2026-12-04 | IRL workshops | Waiting | 1/3 | Confirm the December room | Nick | Qualoo
+
+2026-12-05 | Finance | Active | 2/3 | Send the November close | Nick | Qualoo
+2026-12-04 | Company follow-ups | Building | 1/4 | Chase the unsigned agreement | Nick | Qualoo
+
+2026-12-06 | Qualoo Outreach | Active | 4/9 | Answer the two partner notes | Nick | Qualoo
+2026-12-06 | STEPS | Qualoo Outreach | ✓ Introductions sent; Answer the two partner notes; Book the follow-ups | Nick
+2026-12-03 | Qualoo Pipeline | Building | 3/7 | Update the December stages | Nick | Qualoo
+
+2026-12-01 | LFG Founders | Active | 2/5 | Review the prototype notes | Nick | LFG
+2026-12-05 | Web3 Weekly | Building | 6/8 | Close the Friday issue | Nick | Web3 Weekly
+2026-12-05 | STEPS | Web3 Weekly | ✓ Thursday draft sent; Close the Friday issue; Schedule the next issue | Nick
+
+2026-12-02 | Weekly AGENCY articles | Active | 1/4 | Should stay parked | Nick | Web3 Weekly
+2026-12-04 | TrueNorthED platform | Active | 1/2 | Should stay untracked | Nick | True North
+2026-12-03 | Qualoo podcast & IRL workshops | Active | 1/2 | Ghost combined lane | Nick | Qualoo
+2026-12-03 | Qualoo Keith follow-up | Active | 0/1 | Ghost follow-up | Nick | Qualoo
+2026-12-03 | CONTENT | Active | 1/1 | Ghost content lane | Nick | Qualoo
+
+2026-11-28 | Eco-Quest | Done | 5/5 | Shipped the last quest | Nick | LFG
+2026-11-20 | DEGENBERG | Killed | 1/4 | Stopped | Nick | LFG
+
+2026-12-06 | FOCUS | Living Playbook | Record the chapter 4 walkthrough
+2026-12-06 | FOCUS | Qualoo University | Review the university outline
+2026-12-05 | FOCUS | Web3 Weekly | Close the Friday issue
+2026-12-04 | FOCUS | LFG Founders | Review the prototype notes
+2026-12-06 | FOCUS | Living Playbook | Idea for Nick to decide on the cover
+2026-12-06 | FOCUS | Qualoo Outreach | 2 open yes/no for tonight's 8:30pm card
+2026-12-06 | FOCUS | Systems Lead | Let the bot finish the writer
+
+2026-12-06 | LATEST | True North | 12 · Playbook chapter 3 is live | https://example.com/playbook-chapter-3
+2026-12-05 | LATEST | Qualoo | 48 · University module one drafted | https://example.com/university-module-1
+2026-12-04 | LATEST | Web3 Weekly | 210 · Thursday draft sent | https://example.com/web3-weekly-210
+
+2026-12-06 | LINK | Command Center | Status doc | https://docs.google.com/document/d/sample-status/edit
+2026-12-06 | LINK | True North | Living Playbook | https://example.com/living-playbook
+2026-12-06 | LINK | True North | True North Academy | https://example.com/true-north-academy
+2026-12-01 | LINK | Qualoo | Qualoo Pipeline | https://docs.google.com/spreadsheets/d/1Q_HWi2d6hIY9R0BrN7jd87Cvsee1X-6ahDOlVAgnx4Y/edit
+2026-12-01 | LINK | Qualoo | Qualoo Outreach Hub | https://qualoo-outreach-hub.vercel.app/
+2026-12-05 | LINK | Web3 Weekly | Web3 Weekly | https://example.com/web3-weekly
+2026-12-05 | LINK | LFG | LFG Founders | https://example.com/lfg-founders
+2026-12-05 | LINK | Personal brand | X profile | https://x.com/nickgarvin
+2026-12-05 | LINK | Personal brand | LinkedIn profile | https://www.linkedin.com/in/nickgarvin
+
+2026-12-06 | METRIC | Letters sent | 4 | Qualoo
+2026-12-06 | METRIC | LinkedIn followers | 1200 | Me
+2026-12-06 | METRIC | LFG open PRs | 3 | LFG
+2026-12-06 | CREDITS | ignore | 9 | Me
+
+2026-12-06 | ITEM | Personal brand | x-1 | x | draft | Reply: @river The December note is up. Short version: the outline is ready for review. | https://x.com/river/status/100
+2026-12-06 | ITEM | Personal brand | x-2 | x | to_review | @northstar Thanks for reading chapter 3. The next walkthrough lands this week. | https://x.com/northstar/status/101
+2026-12-05 | ITEM | Personal brand | x-3 | x | posted | @ada Appreciate the careful read. | https://x.com/ada/status/90
+2026-12-04 | ITEM | Personal brand | x-4 | x | posted | @lin The lesson outline is the part I would start with. | https://x.com/lin/status/91
+2026-12-02 | ITEM | Personal brand | x-5 | x | delivered | @jun Glad the module structure helped. | https://x.com/jun/status/92
+2026-12-03 | ITEM | Personal brand | x-6 | x | scheduled | Friday note on the playbook chapter. | https://x.com/intent/post
+2026-12-06 | ITEM | Personal brand | li-1 | linkedin | reply-draft | Reply: The university outline is the piece I would read first. | https://www.linkedin.com/feed/update/urn:li:activity:1
+2026-12-06 | ITEM | Personal brand | li-2 | linkedin | post-draft | Post: December note. Module one is drafted and the next lesson is in progress. | https://www.linkedin.com/feed/
+2026-12-01 | ITEM | Personal brand | li-3 | linkedin | posted | Reply: Thanks for the comment on the academy lesson. | https://www.linkedin.com/feed/update/urn:li:activity:2
+2026-12-05 | ITEM | Personal brand | x-1 | x | draft | Reply: @river This older draft must lose to the newer line. | https://x.com/river/status/100
+
+2026-12-06 | REVIEW | Personal brand | x-1 | approved
+
+2026-11-28 | Systems Lead | Building | 1/8 | Open the writer | Systems Lead | Priorities & Ops
+2026-12-02 | Systems Lead | Building | 2/8 | Parse status lines | Systems Lead | Priorities & Ops
+2026-12-06 | Systems Lead | Building | 4/8 | Extend the status writer | Systems Lead | Priorities & Ops
+2026-12-06 | Social Media Manager | Active | 4/6 | Drafts are ready for Nick | Social Media Manager | Voice & Offers
+2026-12-05 | Chief of Staff | Active | | Hold the morning brief | Chief of Staff | Priorities & Ops
+2026-12-06 | Newsletter Writer | Building | 2/4 | Close the Friday issue | Newsletter Writer | Voice & Offers
+2026-12-05 | Product Marketer | Active | 1/3 | Draft the one-pager | Product Marketer | Voice & Offers
+2026-12-05 | NEEDS | Product Marketer | Is the one-pager ready to share? | Yes, it is ready | Product Marketer
+2026-12-05 | TASK | Qualoo Design Lead | Refresh the empty-state illustrations | Nick
+2026-12-02 | Qualoo Director Desk | Active | 1/3 | Keep the education lane current | Qualoo Director Desk | Qualoo
+2026-12-06 | LFG Engineering Lead | Building | 5/9 | Land the founders prototype | LFG Engineering Lead | LFG
+2026-12-01 | Chief Health & Life Officer | Active | 2/4 | Keep the week realistic | Chief Health & Life Officer | Priorities & Ops
