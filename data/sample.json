@@ -1,0 +1,516 @@
+{
+ "doc": "https://docs.google.com/document/d/sample-status/edit",
+ "updated": "2026-12-06T10:01+09:00",
+ "week": 3,
+ "bots": {
+  "Chief of Staff": {
+   "date": "2026-12-05",
+   "num": null,
+   "text": "Hold the morning brief",
+   "sig": "2026-12-05||Hold the morning brief",
+   "su": {
+    "delta": 0,
+    "status": "Active"
+   }
+  },
+  "Systems Lead": {
+   "date": "2026-12-06",
+   "num": "4/8",
+   "text": "Extend the status writer",
+   "sig": "2026-12-06|4/8|Extend the status writer",
+   "su": {
+    "delta": 2,
+    "status": "Building"
+   }
+  },
+  "Chief Health & Life Officer": {
+   "date": "2026-12-01",
+   "num": "2/4",
+   "text": "Keep the week realistic",
+   "sig": "2026-12-01|2/4|Keep the week realistic",
+   "su": {
+    "delta": 0,
+    "status": "Active"
+   }
+  },
+  "Social Media Manager": {
+   "date": "2026-12-06",
+   "num": "4/6",
+   "text": "Drafts are ready for Nick",
+   "sig": "2026-12-06|4/6|Drafts are ready for Nick",
+   "su": {
+    "delta": 0,
+    "status": "Active"
+   }
+  },
+  "Newsletter Writer": {
+   "date": "2026-12-06",
+   "num": "2/4",
+   "text": "Close the Friday issue",
+   "sig": "2026-12-06|2/4|Close the Friday issue",
+   "su": {
+    "delta": 0,
+    "status": "Building"
+   }
+  },
+  "Product Marketer": {
+   "date": "2026-12-05",
+   "num": "1/3",
+   "text": "Draft the one-pager",
+   "sig": "2026-12-05|1/3|Draft the one-pager",
+   "su": {
+    "delta": 0,
+    "status": "Active"
+   },
+   "need": {
+    "bot": "Product Marketer",
+    "date": "2026-12-05",
+    "question": "Is the one-pager ready to share?",
+    "rec": "Yes, it is ready"
+   }
+  },
+  "Qualoo Director Desk": {
+   "date": "2026-12-02",
+   "num": "1/3",
+   "text": "Keep the education lane current",
+   "sig": "2026-12-02|1/3|Keep the education lane current",
+   "su": {
+    "delta": 0,
+    "status": "Active"
+   }
+  },
+  "LFG Engineering Lead": {
+   "date": "2026-12-06",
+   "num": "5/9",
+   "text": "Land the founders prototype",
+   "sig": "2026-12-06|5/9|Land the founders prototype",
+   "su": {
+    "delta": 0,
+    "status": "Building"
+   }
+  },
+  "Qualoo Design Lead": {
+   "task": {
+    "text": "Refresh the empty-state illustrations"
+   }
+  }
+ },
+ "projects": [
+  {
+   "name": "Living Playbook",
+   "area": "True North",
+   "cluster": "true-north",
+   "brand": "True North",
+   "status": "Active",
+   "date": "2026-12-05",
+   "num": "3/5",
+   "next": "Record the chapter 4 walkthrough",
+   "shipped": "Chapter 3 is live",
+   "due": "2026-12-12",
+   "quiet": false
+  },
+  {
+   "name": "True North Academy",
+   "area": "True North",
+   "cluster": "true-north",
+   "brand": "True North",
+   "status": "Building",
+   "date": "2026-12-04",
+   "num": "2/4",
+   "next": "Outline the next lesson",
+   "shipped": "Lesson two shipped",
+   "due": null,
+   "quiet": false
+  },
+  {
+   "name": "TrueNorthEd.Tech LinkedIn",
+   "area": "True North",
+   "cluster": "true-north",
+   "brand": "True North",
+   "status": "Active",
+   "date": "2026-12-03",
+   "num": "2/3",
+   "next": "Publish the December note",
+   "shipped": "",
+   "due": null,
+   "quiet": false
+  },
+  {
+   "name": "Design-system lock",
+   "area": "True North",
+   "cluster": "true-north",
+   "brand": "True North",
+   "status": "Building",
+   "date": "2026-12-02",
+   "num": "1/2",
+   "next": "Lock the type scale",
+   "shipped": "",
+   "due": null,
+   "quiet": true
+  },
+  {
+   "name": "Qualoo University",
+   "area": "Qualoo education",
+   "cluster": "qualoo-education",
+   "brand": "Qualoo",
+   "status": "Active",
+   "date": "2026-12-06",
+   "num": "2/6",
+   "next": "Review the university outline",
+   "shipped": "Module one drafted",
+   "due": null,
+   "quiet": false
+  },
+  {
+   "name": "Qualoo podcast",
+   "area": "Qualoo education",
+   "cluster": "qualoo-education",
+   "brand": "Qualoo",
+   "status": "Building",
+   "date": "2026-12-05",
+   "num": "1/4",
+   "next": "Cut the next episode",
+   "shipped": "",
+   "due": null,
+   "quiet": false
+  },
+  {
+   "name": "IRL workshops",
+   "area": "Qualoo education",
+   "cluster": "qualoo-education",
+   "brand": "Qualoo",
+   "status": "Waiting",
+   "date": "2026-12-04",
+   "num": "1/3",
+   "next": "Confirm the December room",
+   "shipped": "",
+   "due": null,
+   "quiet": false
+  },
+  {
+   "name": "Finance",
+   "area": "Qualoo admin",
+   "cluster": "qualoo-admin",
+   "brand": "Qualoo",
+   "status": "Active",
+   "date": "2026-12-05",
+   "num": "2/3",
+   "next": "Send the November close",
+   "shipped": "",
+   "due": null,
+   "quiet": false
+  },
+  {
+   "name": "Company follow-ups",
+   "area": "Qualoo admin",
+   "cluster": "qualoo-admin",
+   "brand": "Qualoo",
+   "status": "Building",
+   "date": "2026-12-04",
+   "num": "1/4",
+   "next": "Chase the unsigned agreement",
+   "shipped": "",
+   "due": null,
+   "quiet": false
+  },
+  {
+   "name": "Qualoo Outreach",
+   "area": "Qualoo",
+   "cluster": "qualoo-workstream",
+   "brand": "Qualoo",
+   "status": "Active",
+   "date": "2026-12-06",
+   "num": "4/9",
+   "next": "Answer the two partner notes",
+   "shipped": "Introductions sent",
+   "due": null,
+   "quiet": false
+  },
+  {
+   "name": "Qualoo Pipeline",
+   "area": "Qualoo",
+   "cluster": "qualoo-workstream",
+   "brand": "Qualoo",
+   "status": "Building",
+   "date": "2026-12-03",
+   "num": "3/7",
+   "next": "Update the December stages",
+   "shipped": "",
+   "due": null,
+   "quiet": false
+  },
+  {
+   "name": "LFG Founders",
+   "area": "LFG",
+   "cluster": "lfg",
+   "brand": "LFG",
+   "status": "Active",
+   "date": "2026-12-01",
+   "num": "2/5",
+   "next": "Review the prototype notes",
+   "shipped": "",
+   "due": null,
+   "quiet": true
+  },
+  {
+   "name": "Web3 Weekly",
+   "area": "Web3 Weekly",
+   "cluster": "web3-weekly",
+   "brand": "Web3 Weekly",
+   "status": "Building",
+   "date": "2026-12-05",
+   "num": "6/8",
+   "next": "Close the Friday issue",
+   "shipped": "Thursday draft sent",
+   "due": null,
+   "quiet": false
+  }
+ ],
+ "archive": [
+  {
+   "name": "Eco-Quest",
+   "area": "Archive",
+   "cluster": "lfg",
+   "brand": "LFG",
+   "status": "Done",
+   "date": "2026-11-28",
+   "num": "5/5",
+   "next": "Shipped the last quest",
+   "shipped": "",
+   "due": null,
+   "quiet": false,
+   "tag": "Done"
+  },
+  {
+   "name": "DEGENBERG",
+   "area": "Archive",
+   "cluster": "lfg",
+   "brand": "LFG",
+   "status": "Killed",
+   "date": "2026-11-20",
+   "num": "1/4",
+   "next": "Stopped",
+   "shipped": "",
+   "due": null,
+   "quiet": false,
+   "tag": "Killed"
+  }
+ ],
+ "focus": [
+  {
+   "date": "2026-12-06",
+   "project": "Qualoo University",
+   "text": "Review the university outline"
+  },
+  {
+   "date": "2026-12-06",
+   "project": "Living Playbook",
+   "text": "Record the chapter 4 walkthrough"
+  },
+  {
+   "date": "2026-12-05",
+   "project": "Web3 Weekly",
+   "text": "Close the Friday issue"
+  }
+ ],
+ "waiting_on_nick": [
+  {
+   "project": "IRL workshops",
+   "text": "Confirm the December room",
+   "date": "2026-12-04",
+   "status": "Waiting"
+  }
+ ],
+ "links": [
+  {
+   "date": "2026-12-06",
+   "project": "True North",
+   "label": "True North Academy",
+   "url": "https://example.com/true-north-academy",
+   "brand": "True North"
+  },
+  {
+   "date": "2026-12-06",
+   "project": "True North",
+   "label": "Living Playbook",
+   "url": "https://example.com/living-playbook",
+   "brand": "True North"
+  },
+  {
+   "date": "2026-12-06",
+   "project": "Command Center",
+   "label": "Status doc",
+   "url": "https://docs.google.com/document/d/sample-status/edit",
+   "brand": "Board"
+  },
+  {
+   "date": "2026-12-05",
+   "project": "Personal brand",
+   "label": "LinkedIn profile",
+   "url": "https://www.linkedin.com/in/nickgarvin",
+   "brand": "Personal"
+  },
+  {
+   "date": "2026-12-05",
+   "project": "Personal brand",
+   "label": "X profile",
+   "url": "https://x.com/nickgarvin",
+   "brand": "Personal"
+  },
+  {
+   "date": "2026-12-05",
+   "project": "LFG",
+   "label": "LFG Founders",
+   "url": "https://example.com/lfg-founders",
+   "brand": "LFG"
+  },
+  {
+   "date": "2026-12-05",
+   "project": "Web3 Weekly",
+   "label": "Web3 Weekly",
+   "url": "https://example.com/web3-weekly",
+   "brand": "Web3 Weekly"
+  },
+  {
+   "date": "2026-12-01",
+   "project": "Qualoo",
+   "label": "Qualoo Outreach Hub",
+   "url": "https://qualoo-outreach-hub.vercel.app/",
+   "brand": "Qualoo"
+  },
+  {
+   "date": "2026-12-01",
+   "project": "Qualoo",
+   "label": "Qualoo Pipeline",
+   "url": "https://docs.google.com/spreadsheets/d/1Q_HWi2d6hIY9R0BrN7jd87Cvsee1X-6ahDOlVAgnx4Y/edit",
+   "brand": "Qualoo"
+  }
+ ],
+ "latest": [
+  {
+   "date": "2026-12-06",
+   "brand": "True North",
+   "title": "12 · Playbook chapter 3 is live",
+   "url": "https://example.com/playbook-chapter-3"
+  },
+  {
+   "date": "2026-12-05",
+   "brand": "Qualoo",
+   "title": "48 · University module one drafted",
+   "url": "https://example.com/university-module-1"
+  },
+  {
+   "date": "2026-12-04",
+   "brand": "Web3 Weekly",
+   "title": "210 · Thursday draft sent",
+   "url": "https://example.com/web3-weekly-210"
+  }
+ ],
+ "metrics": [
+  {
+   "date": "2026-12-06",
+   "name": "Letters sent",
+   "value": "4",
+   "scope": "Qualoo"
+  }
+ ],
+ "personal_brand": {
+  "counts": {
+   "drafts_waiting": 4,
+   "replies_this_week": 4,
+   "scheduled_posts": 1
+  },
+  "items": [
+   {
+    "id": "li-2",
+    "date": "2026-12-06",
+    "channel": "linkedin",
+    "kind": "post",
+    "state": "draft",
+    "text": "December note. Module one is drafted and the next lesson is in progress.",
+    "handle": "",
+    "link": "https://www.linkedin.com/feed/"
+   },
+   {
+    "id": "li-1",
+    "date": "2026-12-06",
+    "channel": "linkedin",
+    "kind": "reply",
+    "state": "draft",
+    "text": "The university outline is the piece I would read first.",
+    "handle": "",
+    "link": "https://www.linkedin.com/feed/update/urn:li:activity:1"
+   },
+   {
+    "id": "x-2",
+    "date": "2026-12-06",
+    "channel": "x",
+    "kind": "reply",
+    "state": "draft",
+    "text": "@northstar Thanks for reading chapter 3. The next walkthrough lands this week.",
+    "handle": "@northstar",
+    "link": "https://x.com/northstar/status/101"
+   },
+   {
+    "id": "x-1",
+    "date": "2026-12-06",
+    "channel": "x",
+    "kind": "reply",
+    "state": "draft",
+    "text": "@river The December note is up. Short version: the outline is ready for review.",
+    "handle": "@river",
+    "link": "https://x.com/river/status/100"
+   },
+   {
+    "id": "x-3",
+    "date": "2026-12-05",
+    "channel": "x",
+    "kind": "reply",
+    "state": "posted",
+    "text": "@ada Appreciate the careful read.",
+    "handle": "@ada",
+    "link": "https://x.com/ada/status/90"
+   },
+   {
+    "id": "x-4",
+    "date": "2026-12-04",
+    "channel": "x",
+    "kind": "reply",
+    "state": "posted",
+    "text": "@lin The lesson outline is the part I would start with.",
+    "handle": "@lin",
+    "link": "https://x.com/lin/status/91"
+   },
+   {
+    "id": "x-6",
+    "date": "2026-12-03",
+    "channel": "x",
+    "kind": "reply",
+    "state": "scheduled",
+    "text": "Friday note on the playbook chapter.",
+    "handle": "",
+    "link": "https://x.com/intent/post"
+   },
+   {
+    "id": "x-5",
+    "date": "2026-12-02",
+    "channel": "x",
+    "kind": "reply",
+    "state": "posted",
+    "text": "@jun Glad the module structure helped.",
+    "handle": "@jun",
+    "link": "https://x.com/jun/status/92"
+   },
+   {
+    "id": "li-3",
+    "date": "2026-12-01",
+    "channel": "linkedin",
+    "kind": "reply",
+    "state": "posted",
+    "text": "Thanks for the comment on the academy lesson.",
+    "handle": "",
+    "link": "https://www.linkedin.com/feed/update/urn:li:activity:2"
+   }
+  ]
+ }
+}
